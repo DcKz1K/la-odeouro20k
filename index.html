@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;display=swap">
 <link rel="stylesheet" href="estilo.css">
-<script src="config.js" defer></script><script src="pagina.js" defer></script>
+<link rel="stylesheet" href="ofertas.css">
+<script src="config.js" defer></script><script src="ofertas.js" defer></script><script src="pagina.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
@@ -48,7 +49,7 @@
 <p>Escolha o laço pela imagem, confira <strong>quantos centímetros de fita cortar</strong> e siga a montagem de cada camada. Comece com um modelo simples e monte seu catálogo no seu ritmo.</p>
 <div class="chips"><span><svg><use href="#corte"/></svg>Passo a passo</span><span><svg><use href="#papel"/></svg>PDF A4</span><span><svg><use href="#medida"/></svg>Medidas de corte</span></div>
 <a class="cta" href="#planos">Quero escolher meu plano <svg><use href="#seta"/></svg></a>
-<small>Planos a partir de <b data-price="basico">R$ 19,90</b> <i>•</i> 7 dias de garantia</small>
+<small>Planos a partir de <b data-price="basico">R$ 10,00</b> <i>•</i> 7 dias de garantia</small>
 </div>
 </div>
 <div class="stats">
@@ -125,8 +126,8 @@
 <article class="plan">
 <h3>Básico</h3><p>Para praticar os primeiros laços.</p>
 <ul><li><strong>100 moldes clássicos</strong></li><li>Guia ilustrado do primeiro laço</li><li>Fichas com medidas e gabaritos A4</li><li>3 bônus de impressão, produção e fotografia</li></ul>
-<div class="value"><small>Pagamento único</small><b data-price="basico">R$ 19,90</b></div>
-<a class="cta alt" data-buy="basico" href="#planos">Quero o básico <svg><use href="#seta"/></svg></a>
+<div class="value"><small>Pagamento único</small><b data-price="basico">R$ 10,00</b></div>
+<button type="button" class="cta alt" id="abrir-basico" aria-haspopup="dialog" aria-controls="upgrade">Quero o básico <svg><use href="#seta"/></svg></button>
 </article>
 <article class="plan best"><div class="tag">Kit completo</div>
 <h3>Premium</h3><p>Para ampliar o catálogo e definir preços.</p>
@@ -160,5 +161,42 @@
 <div class="zoomtop"><strong>Premium · 9 bônus</strong><button type="button" id="tamanho">Ampliar</button><button type="button" id="sair" aria-label="Fechar imagem">×</button></div>
 <div id="zoomscroll" tabindex="0"><img id="grande" alt="Os nove bônus do Premium em duas fileiras" width="1254" height="1254"></div>
 <a href="#bonus" id="verlista">Ver todos os bônus em detalhes <svg><use href="#seta"/></svg></a>
+</dialog>
+<dialog id="upgrade" aria-labelledby="upgrade-title">
+<button type="button" class="fechar-oferta" data-close aria-label="Fechar oferta">×</button>
+<span class="gift-tag">Oferta especial</span>
+<h2 id="upgrade-title" tabindex="-1">Por mais <em>R$ 9,90</em>, leve o Premium</h2>
+<img src="assets/kit-9-bonus-720.webp" loading="lazy" width="720" height="720" alt="Kit Laços de Ouro com 300 moldes e 9 bônus">
+<p>Leve os <strong>300 moldes</strong> em vez dos 100 do Básico, mais os <strong>9 bônus</strong> e a calculadora de preços.</p>
+<div class="gift-price"><s data-price="premium">R$ 37,00</s> <strong data-price="oferta">R$ 19,90</strong></div>
+<a class="cta" data-buy="oferta" href="#planos">Quero o Premium por R$ 19,90 <svg aria-hidden="true"><use href="#seta"/></svg></a>
+<p class="micro">Pagamento único · 7 dias de garantia</p>
+<a class="alternativa" data-buy="basico" href="#planos">Continuar com o Básico por R$ 10,00</a>
+</dialog>
+<dialog id="gift" aria-labelledby="gift-title">
+<button type="button" class="fechar-oferta" data-close aria-label="Fechar presente">×</button>
+<div class="gift-intro">
+<span class="gift-tag">✦ &nbsp; Antes de você ir</span>
+<h2 id="gift-title" tabindex="-1">Ei, espera! <em>Abra seu presente.</em></h2>
+<p>Tem uma oferta especial do <strong>Laços de Ouro</strong> aqui dentro.</p>
+<button type="button" class="gift-open" id="abrir-presente" aria-describedby="gift-step" aria-label="Abrir o presente">
+<span class="gift-stage" aria-hidden="true">
+<span class="rays"></span>
+<span class="parcel"><span class="lid"><i></i></span></span>
+<b>✦</b><b>✦</b><b>✦</b><b>✦</b></span>
+<span class="gift-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+<span id="gift-step" aria-live="polite">Toque 3 vezes no presente</span>
+</button>
+</div>
+<div class="gift-result" hidden>
+<span class="gift-tag">✦ Presente liberado</span>
+<h2 id="gift-win" tabindex="-1">Laços de Ouro <em>Premium</em></h2>
+<img src="assets/kit-9-bonus-720.webp" loading="lazy" width="720" height="720" alt="Kit Laços de Ouro com 300 moldes e 9 bônus">
+<p>Seu desconto de <strong>R$ 17,10</strong> vale para o kit completo com 300 moldes, 9 bônus e calculadora de preços.</p>
+<div class="gift-price"><s data-price="premium">R$ 37,00</s> <strong data-price="oferta">R$ 19,90</strong></div>
+<a class="cta" data-buy="oferta" href="#planos">Quero o Premium por R$ 19,90 <svg aria-hidden="true"><use href="#seta"/></svg></a>
+<p class="micro">Pagamento único · 7 dias de garantia</p>
+<button type="button" class="alternativa" data-close>Agora não</button>
+</div>
 </dialog>
 </body></html>
