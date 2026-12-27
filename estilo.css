@@ -248,17 +248,21 @@ h1 em,h2 em{background:none;color:var(--pink);-webkit-text-fill-color:currentCol
 .showcase h2{margin:0;font-size:clamp(25px,2.45vw,36px);letter-spacing:-.04em}
 #pausa{font:650 13px/1.2 system-ui;color:#fbc0da;border:1px solid #75455e;border-radius:24px;min-height:38px;padding:8px 16px;flex:none}
 #pausa:hover{background:#532538}
-.rail{overflow:hidden;max-width:1800px;margin:auto;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.rail{--tempo:20s;overflow:hidden;max-width:1800px;margin:auto;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
 .belt,.linha{display:flex;width:max-content}
-.belt{animation:desfilar 52s linear infinite}
+.belt{animation:desfilar var(--tempo) linear infinite;will-change:transform}
+.belt:nth-child(2){animation-direction:reverse;animation-delay:-4.5s}
+.belt:nth-child(3){animation-delay:-10s}
 .parada .belt{animation-play-state:paused}
-.rail figure{width:clamp(146px,16vw,240px);margin-right:15px}
-.tile{display:block;aspect-ratio:1;border-radius:15px;background:#462238 url("assets/vitrine.webp") var(--x) var(--y)/300% 300% no-repeat;box-shadow:inset 0 0 0 1px #ffffff30}
-.rail figcaption{font-size:14px;color:#f7dce9;font-weight:650;margin:9px 0;text-align:center}
-.showcase small{margin-top:10px;text-align:center;font-size:12px}
-@keyframes desfilar{to{transform:translateX(-50%)}}
+.rail figure{flex:none;width:clamp(132px,12vw,204px);margin-right:13px}
+.tile{display:block;aspect-ratio:1;border-radius:14px;background:#462238 url("assets/vitrine.webp") var(--x) var(--y)/300% 300% no-repeat;box-shadow:inset 0 0 0 1px #ffffff30}
+.extra .tile{background-image:url("assets/vitrine-extra.webp");background-size:600% 300%}
+.rail figcaption{font-size:13px;line-height:1.35;color:#f7dce9;font-weight:650;margin:6px 0 13px;text-align:center;white-space:nowrap}
+.showcase small{margin-top:6px;text-align:center;font-size:12px}
+@keyframes desfilar{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(prefers-reduced-motion:reduce){
-.rail.parada{overflow:auto;mask-image:none}
+.rail.parada{overflow-x:auto;mask-image:none}
+.parada .belt{animation:none;will-change:auto}
 .parada .linha[aria-hidden]{display:none}
 }
 .block{padding-block:clamp(52px,5vw,82px)}
@@ -329,8 +333,10 @@ h1{font-size:clamp(26px,7.15vw,43px);line-height:1.09;margin:12px auto 14px}
 .showcase h2{font-size:clamp(21px,5.8vw,29px)}
 .showcase small{max-width:370px;margin-inline:auto}
 #pausa{font-size:12px;padding-inline:11px}
-.rail figure{margin-right:11px}
-.rail figcaption{font-size:13px}
+.rail{--tempo:19s}
+.rail figure{width:clamp(124px,32vw,154px);margin-right:9px}
+.rail figcaption{font-size:12px;margin:5px 0 10px}
+.rail .tile{border-radius:11px}
 .eyebrow{font-size:11px;gap:7px}
 .eyebrow:before,.eyebrow:after{width:15px}
 .cards article{padding:19px}
