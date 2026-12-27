@@ -51,19 +51,24 @@ function calcular(){
   for(const el of form.querySelectorAll('input')){
     const v=el.value.trim().replace(',','.');
     const ok=/^\d+(\.\d+)?$/.test(v)&&Number.isFinite(Number(v))&&Number(v)<=1000000;
-    el.setAttribute('aria-invalid',String(!ok));
+    const qtdInvalida=el.name==='quantidade' && (!/^\d{1,4}$/.test(v) || Number(v)<1);
+    el.setAttribute('aria-invalid',String(!ok||qtdInvalida));
+    if(qtdInvalida)d.quantidadeInvalida=true;
     valido=valido&&ok;
     d[el.name]=Number(v);
   }
   const fitas=Object.entries(modelos[$('modelo').value].mm).reduce((sum,[w,mm])=>sum+mm*d['fita'+w]/1000,0);
   const custo=fitas*(1+d.reserva/100)+d.itens+d.embalagem+d.fixas+d.minutos*d.hora/60;
   const percent=d.taxa+d.margem;
-  const erro=!valido?'Preencha os campos com números de 0 a 1.000.000.':percent>=100?'Taxas e margem juntas precisam ficar abaixo de 100%.':custo<=0?'Informe um custo maior que zero.':'';
+  const erro=d.quantidadeInvalida?'Use uma quantidade inteira de 1 a 9.999 laços.':!valido?'Preencha os campos com números de 0 a 1.000.000.':percent>=100?'Taxas e margem juntas precisam ficar abaixo de 100%.':custo<=0?'Informe um custo maior que zero.':'';
   $('erro').hidden=!erro;
   $('erro').textContent=erro;
-  if(erro){for(const k of ['preco','custo','taxas','sobra'])$(k).textContent='—';return;}
+  if(erro){$('pedido').textContent='Total do pedido';$('total').textContent='—';$('ganho').textContent='';for(const k of ['preco','custo','taxas','sobra'])$(k).textContent='—';return;}
   const preco=Math.ceil((custo/(1-percent/100)-1e-10)*100)/100;
   $('preco').textContent=reais(preco);
+  $('pedido').textContent='Total para '+d.quantidade+(d.quantidade===1?' laço':' laços');
+  $('total').textContent=reais(preco*d.quantidade);
+  $('ganho').textContent='Sobra estimada no pedido de '+reais((preco*(1-d.taxa/100)-custo)*d.quantidade);
   $('custo').textContent=reais(custo);
   $('taxas').textContent=reais(preco*d.taxa/100);
   $('sobra').textContent=reais(preco*(1-d.taxa/100)-custo);
@@ -123,3 +128,35 @@ $('vitrine').addEventListener('click',e=>{
   const r=e.target.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('vitrine').close();
 });
+
+// Vitrine e acesso aos planos no celular.
+(() => {
+  const galeria=$('galeria'), pausa=$('pausa');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let stopped=motion.matches;
+  function syncGallery(){
+    galeria.classList.toggle('parada', stopped);
+    pausa.textContent=stopped?'Reproduzir vitrine':'Pausar vitrine';
+  }
+  pausa.addEventListener('click',()=>{stopped=!stopped;syncGallery()});
+  motion.addEventListener?.('change',event=>{stopped=event.matches;syncGallery()});
+  syncGallery();
+  const dock=$('atalho');
+  const first=document.querySelector('.intro'), plans=$('planos');
+  let pending=false;
+  function syncDock(){
+    pending=false;
+    const editing=document.activeElement?.matches('input,select,textarea');
+    dock.hidden=innerWidth>800 || editing || first.getBoundingClientRect().bottom>0 ||
+      plans.getBoundingClientRect().top<innerHeight+6 || Boolean(document.querySelector('dialog[open]'));
+  }
+  function scheduleDock(){
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(syncDock);
+  }
+  for(const event of ['scroll','resize','pageshow','focusin','focusout'])
+    window.addEventListener(event,scheduleDock,{passive:true});
+  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',scheduleDock));
+  syncDock();
+})();
